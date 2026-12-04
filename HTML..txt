@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adopt Me!</title>
+    <style>
+        /* --------- style goes here ------------- */
+    </style>
+</head>
+<body>
+    <nav class="navbar" aria-label="Main navigation">
+        <a class="brand" href="#home">
+            <img src="Logo site.png" alt="Adopt Me Logo">
+        </a>
+        <img class="nav-title" src="Adopt Me! Final (1).png" alt="Adopt Me!">
+        <div class="nav-links">
+            <a href="#home">Accueil</a>
+            <a href="#contact">Contact</a>
+            <a href="#about">À propos</a>
+        </div>
+    </nav>
+    <main id="home">
+        <div class="paw-trails" aria-hidden="true">
+            <div class="trail-one">
+                <img class="paw-one" src="Paw.png" alt="">
+                <img class="paw-two" src="Paw.png" alt="">
+                <img class="paw-three" src="Paw.png" alt="">
+            </div>
+            <div class="trail-two">
+                <img class="paw-one" src="Paw.png" alt="">
+                <img class="paw-two" src="Paw.png" alt="">
+                <img class="paw-three" src="Paw.png" alt="">
+            </div>
+            <div class="trail-three">
+                <img class="paw-one" src="Paw.png" alt="">
+                <img class="paw-two" src="Paw.png" alt="">
+                <img class="paw-three" src="Paw.png" alt="">
+            </div>
+            <div class="trail-four">
+                <img class="paw-one" src="Paw.png" alt="">
+                <img class="paw-two" src="Paw.png" alt="">
+                <img class="paw-three" src="Paw.png" alt="">
+            </div>
+            <img class="paw-extra extra-one" src="Paw.png" alt="">
+            <img class="paw-extra extra-two" src="Paw.png" alt="">
+            <img class="paw-extra extra-three" src="Paw.png" alt="">
+            <img class="paw-extra extra-four" src="Paw.png" alt="">
+            <img class="paw-extra extra-five" src="Paw.png" alt="">
+            <img class="paw-extra extra-six" src="Paw.png" alt="">
+            <img class="paw-extra extra-seven" src="Paw.png" alt="">
+            <img class="paw-extra extra-eight" src="Paw.png" alt="">
+            <img class="paw-extra extra-nine" src="Paw.png" alt="">
+            <img class="paw-extra extra-ten" src="Paw.png" alt="">
+            <img class="paw-extra extra-eleven" src="Paw.png" alt="">
+            <img class="paw-extra extra-twelve" src="Paw.png" alt="">
+            <img class="paw-extra extra-thirteen" src="Paw.png" alt="">
+            <img class="paw-extra extra-fourteen" src="Paw.png" alt="">
+            <img class="paw-extra extra-fifteen" src="Paw.png" alt="">
+        </div>
+        <!-- ici on ajoute les "SRC" de chaque pet-photo image pour mettre la photo manuellement. Si on a besoin de ajouter plus de photos on peut simpleument copier coller la partie du code et remplacer juste l'image! -->
+        <section class="pet-grid" aria-label="Pets available for adoption">
+            <div class="pet-card">
+                <div class="pet-placeholder pet-dog"><img class="pet-frame" src="Doggy.png" alt=""><img class="pet-photo pet-photo-contain" src="pet-dog-01.webp" alt="Milo, Akita"></div>
+                <h3 class="pet-name">Milo</h3>
+                <details class="pet-description"><summary>À propos de moi</summary><p><strong>Sexe :</strong> Mâle<br><strong>Âge :</strong> 5 mois<br><strong>Race :</strong> Akita<br>Chien fidèle et robuste, connu pour son caractère calme et son attachement à sa famille.</p></details>
+            </div>
+            <div class="pet-card">
+                <div class="pet-placeholder pet-bunny"><img class="pet-frame" src="Bunny.png" alt=""><img class="pet-photo pet-photo-contain" src="pet-bunny-01.webp" alt="Ariel, rabbit"></div>
+                <h3 class="pet-name">Ariel</h3>
+                <details class="pet-description"><summary>À propos de moi</summary><p><strong>Sexe :</strong> Femelle stérilisée<br><strong>Âge :</strong> 1 an et 5 mois (née le 14/06/2025)<br><strong>Race :</strong> Lapin de Vienne<br>Ariel cherche une famille calme, attentive et bienveillante.</p></details>
+            </div>
+            <div class="pet-card">
+                <div class="pet-placeholder pet-kitty"><img class="pet-frame" src="Kitty.png" alt=""><img class="pet-photo pet-photo-contain" src="kitty1.webp" alt="Kitty"></div>
+                <h3 class="pet-name">Kitty</h3>
+                <details class="pet-description"><summary>À propos de moi</summary><p><strong>Sexe :</strong> Femelle<br><strong>Âge :</strong> 1 an<br><strong>Race :</strong> Chat domestique<br>Une petite compagne douce prête à profiter d'un foyer aimant.</p></details>
+            </div>
+            <div class="pet-card">
+                <div class="pet-placeholder pet-dog"><img class="pet-frame" src="Doggy.png" alt=""><img class="pet-photo pet-photo-contain" src="pet-dog-02.webp" alt="Luna, Pomchi"></div>
+                <h3 class="pet-name">Luna</h3>
+                <details class="pet-description"><summary>À propos de moi</summary><p><strong>Sexe :</strong> Femelle<br><strong>Âge :</strong> 2 mois<br><strong>Race :</strong> Croisé Pomeranian-Chihuahua<br>Petit chien vif et joueur, idéal pour une famille attentive.</p></details>
+            </div>
+            <div class="pet-card">
+                <div class="pet-placeholder pet-bunny"><img class="pet-frame" src="Bunny.png" alt=""><img class="pet-photo pet-photo-contain" src="pet-bunny-02.webp" alt="Belle, rabbit"></div>
+                <h3 class="pet-name">Belle</h3>
+                <details class="pet-description"><summary>À propos de moi</summary><p><strong>Sexe :</strong> Femelle stérilisée<br><strong>Âge :</strong> 1 an et 5 mois (née le 14/06/2025)<br><strong>Race :</strong> Lapin de Vienne<br>Belle cherche un foyer sûr, calme et rempli de tendresse.</p></details>
+            </div>
+            <div class="pet-card">
+                <div class="pet-placeholder pet-kitty"><img class="pet-frame" src="Kitty.png" alt=""><img class="pet-photo pet-photo-contain" src="pet-cat-02.webp" alt="Simba, Maine Coon"></div>
+                <h3 class="pet-name">Simba</h3>
+                <details class="pet-description"><summary>À propos de moi</summary><p><strong>Sexe :</strong> Mâle<br><strong>Âge :</strong> 8 mois<br><strong>Race :</strong> Maine Coon<br>Chat sociable et affectueux qui aime observer et explorer.</p></details>
+            </div>
+            <div class="pet-card">
+                <div class="pet-placeholder pet-dog"><img class="pet-frame" src="Doggy.png" alt=""><img class="pet-photo pet-photo-contain" src="pet-dog-03.webp" alt="Coco, Chihuahua mix"></div>
+                <h3 class="pet-name">Coco</h3>
+                <details class="pet-description"><summary>À propos de moi</summary><p><strong>Sexe :</strong> Femelle<br><strong>Âge :</strong> 2 mois<br><strong>Race :</strong> Croisé Chihuahua<br>Petit compagnon vigilant et plein d'énergie, qui apprécie les activités avec sa famille.</p></details>
+            </div>
+            <div class="pet-card">
+                <div class="pet-placeholder pet-bunny"><img class="pet-frame" src="Bunny.png" alt=""><img class="pet-photo pet-photo-contain" src="pet-bunny-03.webp" alt="Clochette, rabbit"></div>
+                <h3 class="pet-name">Clochette</h3>
+                <details class="pet-description"><summary>À propos de moi</summary><p><strong>Sexe :</strong> Femelle stérilisée<br><strong>Âge :</strong> 2 ans (née le 11/11/2024)<br><strong>Race :</strong> Lapin nain<br>Très gentille et sociable. Elle s'entend bien avec Mochi et devra avoir un compagnon lapin.</p></details>
+            </div>
+            <div class="pet-card">
+                <div class="pet-placeholder pet-kitty"><img class="pet-frame" src="Kitty.png" alt=""><img class="pet-photo pet-photo-contain" src="pet-cat-03.webp" alt="Oliver, British Shorthair"></div>
+                <h3 class="pet-name">Oliver</h3>
+                <details class="pet-description"><summary>À propos de moi</summary><p><strong>Sexe :</strong> Mâle<br><strong>Âge :</strong> 4 mois<br><strong>Race :</strong> British Shorthair<br>Chat calme et affectueux, apprécié pour son tempérament doux.</p></details>
+            </div>
+            <div class="pet-card">
+                <div class="pet-placeholder pet-dog"><img class="pet-frame" src="Doggy.png" alt=""><img class="pet-photo pet-photo-contain" src="pet-dog-04.webp" alt="Rosie, Dachshund"></div>
+                <h3 class="pet-name">Rosie</h3>
+                <details class="pet-description"><summary>À propos de moi</summary><p><strong>Sexe :</strong> Femelle<br><strong>Âge :</strong> 3 mois<br><strong>Race :</strong> Teckel<br>Petit chien curieux et courageux qui aime suivre les odeurs et rester près de sa famille.</p></details>
+            </div>
+            <div class="pet-card">
+                <div class="pet-placeholder pet-bunny"><img class="pet-frame" src="Bunny.png" alt=""><img class="pet-photo pet-photo-contain" src="pet-bunny-04.webp" alt="Duchesse, rabbit"></div>
+                <h3 class="pet-name">Duchesse</h3>
+                <details class="pet-description"><summary>À propos de moi</summary><p><strong>Sexe :</strong> Femelle stérilisée<br><strong>Âge :</strong> 2 ans et 2 mois (née le 01/09/2024)<br><strong>Race :</strong> Lapin nain<br>Duchesse est encore stressée et cherche une famille douce, patiente et calme, avec un compagnon lapin.</p></details>
+            </div>
+            <div class="pet-card">
+                <div class="pet-placeholder pet-kitty"><img class="pet-frame" src="Kitty.png" alt=""><img class="pet-photo pet-photo-contain" src="pet-cat-04.webp" alt="Nala, Maine Coon kitten"></div>
+                <h3 class="pet-name">Nala</h3>
+                <details class="pet-description"><summary>À propos de moi</summary><p><strong>Sexe :</strong> Femelle<br><strong>Âge :</strong> 3 mois<br><strong>Race :</strong> Maine Coon<br>Une chatonne joueuse qui aime découvrir son environnement et jouer avec sa famille.</p></details>
+            </div>
+            <div class="pet-card">
+                <div class="pet-placeholder pet-bunny"><img class="pet-frame" src="Bunny.png" alt=""><img class="pet-photo pet-photo-contain" src="pet-bunny-05.webp" alt="Fiona, rabbit"></div>
+                <h3 class="pet-name">Fiona</h3>
+                <details class="pet-description"><summary>À propos de moi</summary><p><strong>Sexe :</strong> Femelle stérilisée<br><strong>Âge :</strong> 1 an et 5 mois (née le 14/06/2025)<br><strong>Race :</strong> Lapin de Vienne<br>Fiona reprend confiance et recherche une famille aimante qui lui offrira une vie paisible.</p></details>
+            </div>
+            <div class="pet-card">
+                <div class="pet-placeholder pet-dog"><img class="pet-frame" src="Doggy.png" alt=""><img class="pet-photo pet-photo-contain" src="pet-dog-05.webp" alt="Charlie, Golden Retriever puppy"></div>
+                <h3 class="pet-name">Charlie</h3>
+                <details class="pet-description"><summary>À propos de moi</summary><p><strong>Sexe :</strong> Mâle<br><strong>Âge :</strong> 3 mois<br><strong>Race :</strong> Golden Retriever<br>Chiot sociable et affectueux qui aime jouer et apprendre auprès de sa famille.</p></details>
+            </div>
+            <div class="pet-card">
+                <div class="pet-placeholder pet-kitty"><img class="pet-frame" src="Kitty.png" alt=""><img class="pet-photo pet-photo-contain" src="pet-cat-05.webp" alt="Luna, British Shorthair kitten"></div>
+                <h3 class="pet-name">Luna</h3>
+                <details class="pet-description"><summary>À propos de moi</summary><p><strong>Sexe :</strong> Femelle<br><strong>Âge :</strong> 3 mois<br><strong>Race :</strong> British Shorthair<br>Chatonne douce qui apprécie les jeux calmes, les câlins et les moments tranquilles.</p></details>
+            </div>
+            <div class="pet-card">
+                <div class="pet-placeholder pet-bunny"><img class="pet-frame" src="Bunny.png" alt=""><img class="pet-photo pet-photo-contain" src="pet-bunny-06.webp" alt="Gary, rabbit"></div>
+                <h3 class="pet-name">Gary</h3>
+                <details class="pet-description"><summary>À propos de moi</summary><p><strong>Sexe :</strong> Mâle castré<br><strong>Âge :</strong> 1 an et 1 mois (né le 14/10/2025)<br><strong>Race :</strong> Lapin nain<br>Curieux, espiègle et dynamique. Il aime explorer, s'amuser et vivre près d'un autre lapin.</p></details>
+            </div>
+            <div class="pet-card">
+                <div class="pet-placeholder pet-dog"><img class="pet-frame" src="Doggy.png" alt=""><img class="pet-photo pet-photo-contain" src="pet-dog-06.webp" alt="Rocky, Australian Shepherd"></div>
+                <h3 class="pet-name">Rocky</h3>
+                <details class="pet-description"><summary>À propos de moi</summary><p><strong>Sexe :</strong> Mâle<br><strong>Âge :</strong> 2 mois<br><strong>Race :</strong> Berger australien<br>Chien intelligent et actif qui aime les jeux, l'apprentissage et les activités en extérieur.</p></details>
+            </div>
+            <div class="pet-card">
+                <div class="pet-placeholder pet-kitty"><img class="pet-frame" src="Kitty.png" alt=""><img class="pet-photo pet-photo-contain" src="pet-cat-06.webp" alt="Bella, Russian Blue kitten"></div>
+                <h3 class="pet-name">Bella</h3>
+                <details class="pet-description"><summary>À propos de moi</summary><p><strong>Sexe :</strong> Femelle<br><strong>Âge :</strong> 4 mois<br><strong>Race :</strong> Russian Blue<br>Chatonne réservée mais affectueuse qui aime les jeux tranquilles et la routine familiale.</p></details>
+            </div>
+        </section>
+    </main>
+    <nav class="navbar bottom-navbar" aria-label="Footer navigation">
+        <p>Merci d'avoir visité notre site. Nous espérons que vous nous aiderez à trouver un foyer pour ces adorables animaux ! 💕❤️💖💕❤️💖💕❤️</p>
+    </nav>
+</body>
+</html>
