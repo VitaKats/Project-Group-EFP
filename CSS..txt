@@ -1,4 +1,4 @@
- * { /*= universal selector pour box-sizing: border-box */
+        * {
             box-sizing: border-box;
         }
 
@@ -7,44 +7,30 @@
             margin: 0;
             display: flex;
             flex-direction: column;
-            background: #f8eee3;
+            background: #F2D0A9;
             color: #4a2632;
             font-family: Arial, sans-serif;
+                /* font-family: "Quicksand", sans-serif;  */ a garder pour apres 
         }
 
         .navbar {
             display: grid;
-            grid-template-columns: auto minmax(0, 1fr) auto;
+            grid-template-columns: minmax(0, 1fr) minmax(200px, 320px) minmax(0, 1fr);
             align-items: center;
+            justify-content: space-between;
             min-height: 120px;
             padding: 12px clamp(16px, 4vw, 64px);
             gap: clamp(12px, 2vw, 28px);
-            background-color: #bd6d86;
+            background-color: #99C1B9;
             color: #fff;
             box-shadow: 0 4px 14px rgb(46 28 24 / 18%);
-        }
-
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            color: inherit;
-            text-decoration: none;
-            font-size: 1.5rem;
-            font-weight: 700;
-            white-space: nowrap;
-        }
-
-        .brand img {
-            width: 100px;
-            height: 100px;
-            object-fit: contain;
         }
 
         .nav-links {
             display: flex;
             align-items: center;
             justify-content: flex-end;
+            justify-self: end;
             gap: clamp(8px, 1.5vw, 24px);
         }
 
@@ -67,9 +53,47 @@
 
         .nav-title {
             display: block;
-            justify-self: center;
-            width: min(440px, 100%, 42vw);
+            width: min(440px, 42vw);
+            max-width: 100%;
             height: auto;
+        }
+
+        #whole_searchbar {
+            position: relative;
+            flex: 0 1 clamp(200px, 24vw, 320px);
+            width: 100%;
+            height: 48px;
+            align-content: center;
+            justify-self: center;
+            border: 2px solid #D88C9A;
+            border-radius: 999px;
+            background-color: #8e7dbe;
+        }
+
+        #searchbarr {
+            width: calc(100% - 56px);
+            margin-left: 16px;
+            border: 0;
+            outline: 0;
+            background: transparent;
+            color: #F1E3D3;
+            font: inherit;
+        }
+
+        #searchbarr::placeholder {
+            color: #F1E3D3;
+            opacity: 0.85;
+        }
+
+        #search_icon {
+            position: absolute;
+            top: 50%;
+            right: 12px;
+            width: 26px;
+            height: 26px;
+            object-fit: contain;
+            opacity: 0.65;
+            transform: translateY(-50%);
         }
 
         main {
@@ -201,19 +225,100 @@
         }
         .paw-extra.extra-fifteen { top: 93%; left: 23%; transform: rotate(-42deg); }
 
+        .pet-filters {
+            position: relative;
+            z-index: 1;
+            width: min(720px, 100%);
+            margin: 0 auto;
+            padding: 20px clamp(16px, 4vw, 32px);
+            border: 2px solid #D88C9A;
+            border-radius: 24px;
+            background: rgb(241 227 211 / 94%);
+            box-shadow: 0 4px 14px rgb(46 28 24 / 14%);
+            text-align: center;
+        }
+
+        .pet-filters h2 {
+            margin: 0 0 16px;
+            color: #4a2632;
+            font-size: 1.25rem;
+        }
+
+        .filter-options {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 16px 28px;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin: 0;
+            padding: 0;
+            border: 0;
+        }
+
+        .filter-group legend {
+            width: 100%;
+            margin-bottom: 4px;
+            color: #4a2632;
+            font-weight: 700;
+        }
+
+        .filter-group label {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 11px;
+            border: 1px solid #D88C9A;
+            border-radius: 999px;
+            background: #fff;
+            color: #4a2632;
+            cursor: pointer;
+        }
+
+        .filter-group input {
+            width: 16px;
+            height: 16px;
+            margin: 0;
+            accent-color: #8e7dbe;
+        }
+
+        .filter-group label:focus-within {
+            outline: 2px solid #8e7dbe;
+            outline-offset: 2px;
+        }
+
         .pet-grid {
             position: relative;
             z-index: 1;
             display: flex;
             flex-wrap: wrap;
+            justify-content: center;
             gap: clamp(44px, 6vw, 76px);
             width: 100%;
-            margin: 100px auto 0;
+            margin: 48px auto 0;
+        }
+
+        .no-pets-message {
+            position: relative;
+            z-index: 1;
+            margin: 32px auto;
+            color: #4a2632;
+            font-weight: 700;
+            text-align: center;
         }
 
         .pet-card {
-            flex: 1 1 280px;
+            flex: 0 1 280px;
             min-width: 0;
+        }
+
+        .pet-card[hidden] {
+            display: none;
         }
 
         .pet-name {
@@ -248,15 +353,15 @@
         }
 
         .pet-dog {
-            --pet-mask: url("Doggy-mask.png");
+            --pet-mask: url("../style/pics/Doggy-mask.png");
         }
 
         .pet-bunny {
-            --pet-mask: url("Bunny-mask.png");
+            --pet-mask: url("../style/pics/Bunny-mask.png");
         }
 
         .pet-kitty {
-            --pet-mask: url("Kitty-mask.png");
+            --pet-mask: url("../style/pics/Kitty-mask.png");
         }
 
         .pet-frame {
@@ -326,30 +431,43 @@
             display: block;
         }
 
-        @media (max-width: 850px) {
+        @media (max-width: 1050px) {
             .navbar {
-                grid-template-columns: auto minmax(0, 1fr);
-                gap: 10px 16px;
-                padding: 12px 5%;
-            }
-
-            .brand img {
-                width: 66px;
-                height: 66px;
+                grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
             }
 
             .nav-title {
+                grid-column: 1;
+                grid-row: 1;
+            }
+
+            #whole_searchbar {
                 grid-column: 1 / -1;
                 grid-row: 2;
-                width: min(440px, 80vw);
+                flex: none;
+                width: min(100%, 360px);
                 margin: 0 auto;
             }
 
             .nav-links {
                 grid-column: 2;
                 grid-row: 1;
+            }
+        }
+
+        @media (max-width: 850px) {
+            .navbar {
+                gap: 10px 16px;
+                padding: 12px 5%;
+            }
+
+            .nav-title {
+                width: min(440px, 42vw);
+            }
+
+            .nav-links {
                 flex-wrap: wrap;
-                justify-content: center;
+                justify-content: flex-end;
                 gap: 10px 12px;
             }
 
@@ -360,21 +478,26 @@
 
         @media (max-width: 600px) {
             .navbar {
-                grid-template-columns: 1fr;
-                justify-items: center;
+                display: flex;
+                flex-direction: column;
                 gap: 10px;
                 padding: 14px 5%;
             }
 
             .nav-title {
-                grid-column: 1;
-                grid-row: auto;
                 width: min(360px, 90vw);
             }
 
+            #whole_searchbar {
+                flex: 0 0 48px;
+                width: 100%;
+                max-width: none;
+                margin: 0;
+                align-self: stretch;
+            }
+
             .nav-links {
-                grid-column: 1;
-                grid-row: auto;
+                justify-content: center;
             }
 
             .paw-trails img {
