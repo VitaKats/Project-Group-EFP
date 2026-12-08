@@ -5,15 +5,531 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Adopt Me!</title>
     <style>
-        /* --------- style goes here ------------- */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            background: #F2D0A9;
+            color: #4a2632;
+            font-family: Arial, sans-serif;
+                /* font-family: "Quicksand", sans-serif;  */ a garder pour apres 
+        }
+
+        .navbar {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(200px, 320px) minmax(0, 1fr);
+            align-items: center;
+            justify-content: space-between;
+            min-height: 120px;
+            padding: 12px clamp(16px, 4vw, 64px);
+            gap: clamp(12px, 2vw, 28px);
+            background-color: #99C1B9;
+            color: #fff;
+            box-shadow: 0 4px 14px rgb(46 28 24 / 18%);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            justify-self: end;
+            gap: clamp(8px, 1.5vw, 24px);
+        }
+
+        .nav-links a {
+            padding: 10px 18px;
+            border-radius: 999px;
+            background-color: #8e7dbe;
+            color: inherit;
+            font-size: 1rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: background-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a:focus-visible {
+            background-color: #7b69aa;
+            transform: translateY(-2px);
+        }
+
+        .nav-title {
+            display: block;
+            width: min(440px, 42vw);
+            max-width: 100%;
+            height: auto;
+        }
+
+        #whole_searchbar {
+            position: relative;
+            flex: 0 1 clamp(200px, 24vw, 320px);
+            width: 100%;
+            height: 48px;
+            align-content: center;
+            justify-self: center;
+            border: 2px solid #D88C9A;
+            border-radius: 999px;
+            background-color: #8e7dbe;
+        }
+
+        #searchbarr {
+            width: calc(100% - 56px);
+            margin-left: 16px;
+            border: 0;
+            outline: 0;
+            background: transparent;
+            color: #F1E3D3;
+            font: inherit;
+        }
+
+        #searchbarr::placeholder {
+            color: #F1E3D3;
+            opacity: 0.85;
+        }
+
+        #search_icon {
+            position: absolute;
+            top: 50%;
+            right: 12px;
+            width: 26px;
+            height: 26px;
+            object-fit: contain;
+            opacity: 0.65;
+            transform: translateY(-50%);
+        }
+
+        main {
+            position: relative;
+            flex: 1;
+            padding: clamp(32px, 6vw, 72px) 5%;
+        }
+
+        .bottom-navbar {
+            width: 100%;
+            min-height: 120px;
+            margin-top: auto;
+        }
+
+        .paw-trails {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .paw-trails img {
+            position: absolute;
+            width: 70px;
+            height: 70px;
+            object-fit: contain;
+            opacity: 0.7;
+        }
+
+        .trail-one .paw-one {
+            top: 14%;
+            left: 8%;
+            transform: rotate(-28deg);
+        }
+
+        .trail-one .paw-two {
+            top: 26%;
+            left: 18%;
+            transform: rotate(12deg);
+        }
+
+        .trail-one .paw-three {
+            top: 38%;
+            left: 8%;
+            transform: rotate(-22deg);
+        }
+
+        .trail-two .paw-one {
+            top: 44%;
+            right: 7%;
+            transform: rotate(24deg);
+        }
+
+        .trail-two .paw-two {
+            top: 57%;
+            right: 18%;
+            transform: rotate(-12deg);
+        }
+
+        .trail-two .paw-three {
+            top: 70%;
+            right: 7%;
+            transform: rotate(20deg);
+        }
+
+        .trail-three .paw-one {
+            top: 74%;
+            left: 30%;
+            transform: rotate(-20deg);
+        }
+
+        .trail-three .paw-two {
+            top: 84%;
+            left: 41%;
+            transform: rotate(16deg);
+        }
+
+        .trail-three .paw-three {
+            top: 94%;
+            left: 30%;
+            transform: rotate(-18deg);
+        }
+
+        .trail-four .paw-one {
+            top: 8%;
+            right: 29%;
+            transform: rotate(18deg);
+        }
+
+        .trail-four .paw-two {
+            top: 20%;
+            right: 40%;
+            transform: rotate(-16deg);
+        }
+
+        .trail-four .paw-three {
+            top: 32%;
+            right: 29%;
+            transform: rotate(22deg);
+        }
+
+        .paw-trails .paw-extra {
+            width: 58px;
+            height: 58px;
+            opacity: 0.58;
+        }
+
+        .paw-extra.extra-one { top: 5%; left: 5%; transform: rotate(31deg); }
+        .paw-extra.extra-two { top: 17%; left: 31%; transform: rotate(-19deg); }
+        .paw-extra.extra-three { top: 9%; left: 62%; transform: rotate(42deg); }
+        .paw-extra.extra-four { top: 24%; right: 3%; transform: rotate(-34deg); }
+        .paw-extra.extra-five { top: 35%; left: 13%; transform: rotate(15deg); }
+        .paw-extra.extra-six { top: 49%; left: 3%; transform: rotate(-27deg); }
+        .paw-extra.extra-seven { top: 59%; left: 24%; transform: rotate(38deg); }
+        .paw-extra.extra-eight { top: 66%; right: 27%; transform: rotate(-11deg); }
+        .paw-extra.extra-nine { top: 78%; left: 7%; transform: rotate(24deg); }
+        .paw-extra.extra-ten { top: 88%; right: 7%; transform: rotate(-38deg); }
+        .paw-extra.extra-eleven { top: 52%; right: 4%; transform: rotate(17deg); }
+        .paw-extra.extra-twelve { top: 42%; left: 39%; transform: rotate(-26deg); }
+        .paw-extra.extra-thirteen { top: 72%; left: 46%; transform: rotate(29deg); }
+        .paw-extra.extra-fourteen {
+            top: 19%;
+            right: 16%;
+            width: 105px;
+            height: 105px;
+            opacity: 0.48;
+            transform: rotate(8deg);
+        }
+        .paw-extra.extra-fifteen { top: 93%; left: 23%; transform: rotate(-42deg); }
+
+        .pet-filters {
+            position: relative;
+            z-index: 1;
+            width: min(720px, 100%);
+            margin: 0 auto;
+            padding: 20px clamp(16px, 4vw, 32px);
+            border: 2px solid #D88C9A;
+            border-radius: 24px;
+            background: rgb(241 227 211 / 94%);
+            box-shadow: 0 4px 14px rgb(46 28 24 / 14%);
+            text-align: center;
+        }
+
+        .pet-filters h2 {
+            margin: 0 0 16px;
+            color: #4a2632;
+            font-size: 1.25rem;
+        }
+
+        .filter-options {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 16px 28px;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin: 0;
+            padding: 0;
+            border: 0;
+        }
+
+        .filter-group legend {
+            width: 100%;
+            margin-bottom: 4px;
+            color: #4a2632;
+            font-weight: 700;
+        }
+
+        .filter-group label {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 11px;
+            border: 1px solid #D88C9A;
+            border-radius: 999px;
+            background: #fff;
+            color: #4a2632;
+            cursor: pointer;
+        }
+
+        .filter-group input {
+            width: 16px;
+            height: 16px;
+            margin: 0;
+            accent-color: #8e7dbe;
+        }
+
+        .filter-group label:focus-within {
+            outline: 2px solid #8e7dbe;
+            outline-offset: 2px;
+        }
+
+        .pet-grid {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: clamp(44px, 6vw, 76px);
+            width: 100%;
+            margin: 48px auto 0;
+        }
+
+        .no-pets-message {
+            position: relative;
+            z-index: 1;
+            margin: 32px auto;
+            color: #4a2632;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .pet-card {
+            flex: 0 1 280px;
+            min-width: 0;
+        }
+
+        .pet-card[hidden] {
+            display: none;
+        }
+
+        .pet-name {
+            margin: 12px 0 10px;
+            color: #4a2632;
+            font-size: clamp(1.05rem, 2vw, 1.25rem);
+            text-align: center;
+        }
+
+        .pet-placeholder {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 1;
+            overflow: hidden;
+        }
+
+        .pet-photo {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 200%;
+            height: 109.1%;
+            max-width: none;
+            object-fit: cover;
+            transform: translate(-50%, -50%);
+            -webkit-mask: var(--pet-mask) center / 100% 100% no-repeat;
+            mask: var(--pet-mask) center / 100% 100% no-repeat;
+        }
+
+        .pet-photo-contain {
+            object-fit: contain;
+        }
+
+        .pet-dog {
+            --pet-mask: url("../style/pics/Doggy-mask.png");
+        }
+
+        .pet-bunny {
+            --pet-mask: url("../style/pics/Bunny-mask.png");
+        }
+
+        .pet-kitty {
+            --pet-mask: url("../style/pics/Kitty-mask.png");
+        }
+
+        .pet-frame {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            display: block;
+            width: 200%;
+            max-width: none;
+            height: auto;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+        }
+
+        .pet-photo:not([src]),
+        .pet-photo[src=""] {
+            display: none;
+        }
+
+        .pet-description {
+            position: relative;
+            z-index: 2;
+            width: min(220px, 100%);
+            margin: -4px auto 0;
+            border-radius: 18px;
+            background: #8e7dbe;
+            color: #fff;
+            text-align: center;
+            box-shadow: 0 4px 12px rgb(46 28 24 / 14%);
+            transition: width 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .pet-description summary {
+            padding: 11px 16px;
+            cursor: pointer;
+            font-weight: 700;
+            list-style: none;
+        }
+
+        .pet-description summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .pet-description p {
+            margin: 0;
+            padding: 0 16px 16px;
+            line-height: 1.5;
+        }
+
+        .pet-card:hover .pet-description,
+        .pet-card:focus-within .pet-description,
+        .pet-description[open] {
+            width: 100%;
+            box-shadow: 0 8px 20px rgb(46 28 24 / 22%);
+        }
+
+        .pet-card:hover .pet-description p,
+        .pet-card:focus-within .pet-description p {
+            display: block;
+        }
+
+        .pet-description p {
+            display: none;
+        }
+
+        .pet-description[open] p {
+            display: block;
+        }
+
+        @media (max-width: 1050px) {
+            .navbar {
+                grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            }
+
+            .nav-title {
+                grid-column: 1;
+                grid-row: 1;
+            }
+
+            #whole_searchbar {
+                grid-column: 1 / -1;
+                grid-row: 2;
+                flex: none;
+                width: min(100%, 360px);
+                margin: 0 auto;
+            }
+
+            .nav-links {
+                grid-column: 2;
+                grid-row: 1;
+            }
+        }
+
+        @media (max-width: 850px) {
+            .navbar {
+                gap: 10px 16px;
+                padding: 12px 5%;
+            }
+
+            .nav-title {
+                width: min(440px, 42vw);
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: flex-end;
+                gap: 10px 12px;
+            }
+
+            main {
+                padding: 28px 5%;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .navbar {
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+                padding: 14px 5%;
+            }
+
+            .nav-title {
+                width: min(360px, 90vw);
+            }
+
+            #whole_searchbar {
+                flex: 0 0 48px;
+                width: 100%;
+                max-width: none;
+                margin: 0;
+                align-self: stretch;
+            }
+
+            .nav-links {
+                justify-content: center;
+            }
+
+            .paw-trails img {
+                width: 43px;
+                height: 43px;
+            }
+
+            .pet-grid {
+                width: 100%;
+                gap: clamp(8px, 3vw, 20px);
+            }
+
+            .pet-description {
+                width: 100%;
+            }
+        }
     </style>
 </head>
 <body>
     <nav class="navbar" aria-label="Main navigation">
-        <a class="brand" href="#home">
-            <img src="Logo site.png" alt="Adopt Me Logo">
-        </a>
-        <img class="nav-title" src="Adopt Me! Final (1).png" alt="Adopt Me!">
+        <img class="nav-title" src="../style/pics/Adopt Me! Final (1).png" alt="Adopt Me!">
+        <div id="whole_searchbar">
+            <input id="searchbarr" type="search" aria-label="Rechercher un animal à adopter" placeholder="Recherchez un animal à adopter !">
+            <img id="search_icon" src="../style/icons/loupe.png" alt="">
+        </div>
         <div class="nav-links">
             <a href="#home">Accueil</a>
             <a href="#contact">Contact</a>
@@ -21,139 +537,188 @@
         </div>
     </nav>
     <main id="home">
+        <section class="pet-filters" aria-labelledby="filter-title">
+            <h2 id="filter-title">Filtrer les animaux</h2>
+            <div class="filter-options">
+                <fieldset class="filter-group">
+                    <legend>Animal</legend>
+                    <label><input type="radio" name="species" value="all" checked> Tous</label>
+                    <label><input type="radio" name="species" value="cat"> Chats</label>
+                    <label><input type="radio" name="species" value="bunny"> Lapins</label>
+                    <label><input type="radio" name="species" value="dog"> Chiens</label>
+                </fieldset>
+                <fieldset class="filter-group">
+                    <legend>Sexe</legend>
+                    <label><input type="radio" name="sex" value="all" checked> Tous</label>
+                    <label><input type="radio" name="sex" value="female"> Femelles</label>
+                    <label><input type="radio" name="sex" value="male"> Mâles</label>
+                </fieldset>
+            </div>
+        </section>
         <div class="paw-trails" aria-hidden="true">
             <div class="trail-one">
-                <img class="paw-one" src="Paw.png" alt="">
-                <img class="paw-two" src="Paw.png" alt="">
-                <img class="paw-three" src="Paw.png" alt="">
+                <img class="paw-one" src="../style/pics/Paw.png" alt="">
+                <img class="paw-two" src="../style/pics/Paw.png" alt="">
+                <img class="paw-three" src="../style/pics/Paw.png" alt="">
             </div>
             <div class="trail-two">
-                <img class="paw-one" src="Paw.png" alt="">
-                <img class="paw-two" src="Paw.png" alt="">
-                <img class="paw-three" src="Paw.png" alt="">
+                <img class="paw-one" src="../style/pics/Paw.png" alt="">
+                <img class="paw-two" src="../style/pics/Paw.png" alt="">
+                <img class="paw-three" src="../style/pics/Paw.png" alt="">
             </div>
             <div class="trail-three">
-                <img class="paw-one" src="Paw.png" alt="">
-                <img class="paw-two" src="Paw.png" alt="">
-                <img class="paw-three" src="Paw.png" alt="">
+                <img class="paw-one" src="../style/pics/Paw.png" alt="">
+                <img class="paw-two" src="../style/pics/Paw.png" alt="">
+                <img class="paw-three" src="../style/pics/Paw.png" alt="">
             </div>
             <div class="trail-four">
-                <img class="paw-one" src="Paw.png" alt="">
-                <img class="paw-two" src="Paw.png" alt="">
-                <img class="paw-three" src="Paw.png" alt="">
+                <img class="paw-one" src="../style/pics/Paw.png" alt="">
+                <img class="paw-two" src="../style/pics/Paw.png" alt="">
+                <img class="paw-three" src="../style/pics/Paw.png" alt="">
             </div>
-            <img class="paw-extra extra-one" src="Paw.png" alt="">
-            <img class="paw-extra extra-two" src="Paw.png" alt="">
-            <img class="paw-extra extra-three" src="Paw.png" alt="">
-            <img class="paw-extra extra-four" src="Paw.png" alt="">
-            <img class="paw-extra extra-five" src="Paw.png" alt="">
-            <img class="paw-extra extra-six" src="Paw.png" alt="">
-            <img class="paw-extra extra-seven" src="Paw.png" alt="">
-            <img class="paw-extra extra-eight" src="Paw.png" alt="">
-            <img class="paw-extra extra-nine" src="Paw.png" alt="">
-            <img class="paw-extra extra-ten" src="Paw.png" alt="">
-            <img class="paw-extra extra-eleven" src="Paw.png" alt="">
-            <img class="paw-extra extra-twelve" src="Paw.png" alt="">
-            <img class="paw-extra extra-thirteen" src="Paw.png" alt="">
-            <img class="paw-extra extra-fourteen" src="Paw.png" alt="">
-            <img class="paw-extra extra-fifteen" src="Paw.png" alt="">
+            <img class="paw-extra extra-one" src="../style/pics/Paw.png" alt="">
+            <img class="paw-extra extra-two" src="../style/pics/Paw.png" alt="">
+            <img class="paw-extra extra-three" src="../style/pics/Paw.png" alt="">
+            <img class="paw-extra extra-four" src="../style/pics/Paw.png" alt="">
+            <img class="paw-extra extra-five" src="../style/pics/Paw.png" alt="">
+            <img class="paw-extra extra-six" src="../style/pics/Paw.png" alt="">
+            <img class="paw-extra extra-seven" src="../style/pics/Paw.png" alt="">
+            <img class="paw-extra extra-eight" src="../style/pics/Paw.png" alt="">
+            <img class="paw-extra extra-nine" src="../style/pics/Paw.png" alt="">
+            <img class="paw-extra extra-ten" src="../style/pics/Paw.png" alt="">
+            <img class="paw-extra extra-eleven" src="../style/pics/Paw.png" alt="">
+            <img class="paw-extra extra-twelve" src="../style/pics/Paw.png" alt="">
+            <img class="paw-extra extra-thirteen" src="../style/pics/Paw.png" alt="">
+            <img class="paw-extra extra-fourteen" src="../style/pics/Paw.png" alt="">
+            <img class="paw-extra extra-fifteen" src="../style/pics/Paw.png" alt="">
         </div>
         <!-- ici on ajoute les "SRC" de chaque pet-photo image pour mettre la photo manuellement. Si on a besoin de ajouter plus de photos on peut simpleument copier coller la partie du code et remplacer juste l'image! -->
         <section class="pet-grid" aria-label="Pets available for adoption">
-            <div class="pet-card">
-                <div class="pet-placeholder pet-dog"><img class="pet-frame" src="Doggy.png" alt=""><img class="pet-photo pet-photo-contain" src="pet-dog-01.webp" alt="Milo, Akita"></div>
+            <div class="pet-card" data-species="dog" data-sex="male">
+                <div class="pet-placeholder pet-dog"><img class="pet-frame" src="../style/pics/Doggy.png" alt=""><img class="pet-photo pet-photo-contain" src="../style/pics/pet-dog-01.webp" alt="Milo, Akita"></div>
                 <h3 class="pet-name">Milo</h3>
                 <details class="pet-description"><summary>À propos de moi</summary><p><strong>Sexe :</strong> Mâle<br><strong>Âge :</strong> 5 mois<br><strong>Race :</strong> Akita<br>Chien fidèle et robuste, connu pour son caractère calme et son attachement à sa famille.</p></details>
             </div>
-            <div class="pet-card">
-                <div class="pet-placeholder pet-bunny"><img class="pet-frame" src="Bunny.png" alt=""><img class="pet-photo pet-photo-contain" src="pet-bunny-01.webp" alt="Ariel, rabbit"></div>
+            <div class="pet-card" data-species="bunny" data-sex="female">
+                <div class="pet-placeholder pet-bunny"><img class="pet-frame" src="../style/pics/Bunny.png" alt=""><img class="pet-photo pet-photo-contain" src="../style/pics/pet-bunny-01.webp" alt="Ariel, rabbit"></div>
                 <h3 class="pet-name">Ariel</h3>
                 <details class="pet-description"><summary>À propos de moi</summary><p><strong>Sexe :</strong> Femelle stérilisée<br><strong>Âge :</strong> 1 an et 5 mois (née le 14/06/2025)<br><strong>Race :</strong> Lapin de Vienne<br>Ariel cherche une famille calme, attentive et bienveillante.</p></details>
             </div>
-            <div class="pet-card">
-                <div class="pet-placeholder pet-kitty"><img class="pet-frame" src="Kitty.png" alt=""><img class="pet-photo pet-photo-contain" src="kitty1.webp" alt="Kitty"></div>
+            <div class="pet-card" data-species="cat" data-sex="female">
+                <div class="pet-placeholder pet-kitty"><img class="pet-frame" src="../style/pics/Kitty.png" alt=""><img class="pet-photo pet-photo-contain" src="../style/pics/kitty1.webp" alt="Kitty"></div>
                 <h3 class="pet-name">Kitty</h3>
                 <details class="pet-description"><summary>À propos de moi</summary><p><strong>Sexe :</strong> Femelle<br><strong>Âge :</strong> 1 an<br><strong>Race :</strong> Chat domestique<br>Une petite compagne douce prête à profiter d'un foyer aimant.</p></details>
             </div>
-            <div class="pet-card">
-                <div class="pet-placeholder pet-dog"><img class="pet-frame" src="Doggy.png" alt=""><img class="pet-photo pet-photo-contain" src="pet-dog-02.webp" alt="Luna, Pomchi"></div>
+            <div class="pet-card" data-species="dog" data-sex="female">
+                <div class="pet-placeholder pet-dog"><img class="pet-frame" src="../style/pics/Doggy.png" alt=""><img class="pet-photo pet-photo-contain" src="../style/pics/pet-dog-02.webp" alt="Luna, Pomchi"></div>
                 <h3 class="pet-name">Luna</h3>
                 <details class="pet-description"><summary>À propos de moi</summary><p><strong>Sexe :</strong> Femelle<br><strong>Âge :</strong> 2 mois<br><strong>Race :</strong> Croisé Pomeranian-Chihuahua<br>Petit chien vif et joueur, idéal pour une famille attentive.</p></details>
             </div>
-            <div class="pet-card">
-                <div class="pet-placeholder pet-bunny"><img class="pet-frame" src="Bunny.png" alt=""><img class="pet-photo pet-photo-contain" src="pet-bunny-02.webp" alt="Belle, rabbit"></div>
+            <div class="pet-card" data-species="bunny" data-sex="female">
+                <div class="pet-placeholder pet-bunny"><img class="pet-frame" src="../style/pics/Bunny.png" alt=""><img class="pet-photo pet-photo-contain" src="../style/pics/pet-bunny-02.webp" alt="Belle, rabbit"></div>
                 <h3 class="pet-name">Belle</h3>
                 <details class="pet-description"><summary>À propos de moi</summary><p><strong>Sexe :</strong> Femelle stérilisée<br><strong>Âge :</strong> 1 an et 5 mois (née le 14/06/2025)<br><strong>Race :</strong> Lapin de Vienne<br>Belle cherche un foyer sûr, calme et rempli de tendresse.</p></details>
             </div>
-            <div class="pet-card">
-                <div class="pet-placeholder pet-kitty"><img class="pet-frame" src="Kitty.png" alt=""><img class="pet-photo pet-photo-contain" src="pet-cat-02.webp" alt="Simba, Maine Coon"></div>
+            <div class="pet-card" data-species="cat" data-sex="male">
+                <div class="pet-placeholder pet-kitty"><img class="pet-frame" src="../style/pics/Kitty.png" alt=""><img class="pet-photo pet-photo-contain" src="../style/pics/pet-cat-02.webp" alt="Simba, Maine Coon"></div>
                 <h3 class="pet-name">Simba</h3>
                 <details class="pet-description"><summary>À propos de moi</summary><p><strong>Sexe :</strong> Mâle<br><strong>Âge :</strong> 8 mois<br><strong>Race :</strong> Maine Coon<br>Chat sociable et affectueux qui aime observer et explorer.</p></details>
             </div>
-            <div class="pet-card">
-                <div class="pet-placeholder pet-dog"><img class="pet-frame" src="Doggy.png" alt=""><img class="pet-photo pet-photo-contain" src="pet-dog-03.webp" alt="Coco, Chihuahua mix"></div>
+            <div class="pet-card" data-species="dog" data-sex="female">
+                <div class="pet-placeholder pet-dog"><img class="pet-frame" src="../style/pics/Doggy.png" alt=""><img class="pet-photo pet-photo-contain" src="../style/pics/pet-dog-03.webp" alt="Coco, Chihuahua mix"></div>
                 <h3 class="pet-name">Coco</h3>
                 <details class="pet-description"><summary>À propos de moi</summary><p><strong>Sexe :</strong> Femelle<br><strong>Âge :</strong> 2 mois<br><strong>Race :</strong> Croisé Chihuahua<br>Petit compagnon vigilant et plein d'énergie, qui apprécie les activités avec sa famille.</p></details>
             </div>
-            <div class="pet-card">
-                <div class="pet-placeholder pet-bunny"><img class="pet-frame" src="Bunny.png" alt=""><img class="pet-photo pet-photo-contain" src="pet-bunny-03.webp" alt="Clochette, rabbit"></div>
+            <div class="pet-card" data-species="bunny" data-sex="female">
+                <div class="pet-placeholder pet-bunny"><img class="pet-frame" src="../style/pics/Bunny.png" alt=""><img class="pet-photo pet-photo-contain" src="../style/pics/pet-bunny-03.webp" alt="Clochette, rabbit"></div>
                 <h3 class="pet-name">Clochette</h3>
                 <details class="pet-description"><summary>À propos de moi</summary><p><strong>Sexe :</strong> Femelle stérilisée<br><strong>Âge :</strong> 2 ans (née le 11/11/2024)<br><strong>Race :</strong> Lapin nain<br>Très gentille et sociable. Elle s'entend bien avec Mochi et devra avoir un compagnon lapin.</p></details>
             </div>
-            <div class="pet-card">
-                <div class="pet-placeholder pet-kitty"><img class="pet-frame" src="Kitty.png" alt=""><img class="pet-photo pet-photo-contain" src="pet-cat-03.webp" alt="Oliver, British Shorthair"></div>
+            <div class="pet-card" data-species="cat" data-sex="male">
+                <div class="pet-placeholder pet-kitty"><img class="pet-frame" src="../style/pics/Kitty.png" alt=""><img class="pet-photo pet-photo-contain" src="../style/pics/pet-cat-03.webp" alt="Oliver, British Shorthair"></div>
                 <h3 class="pet-name">Oliver</h3>
                 <details class="pet-description"><summary>À propos de moi</summary><p><strong>Sexe :</strong> Mâle<br><strong>Âge :</strong> 4 mois<br><strong>Race :</strong> British Shorthair<br>Chat calme et affectueux, apprécié pour son tempérament doux.</p></details>
             </div>
-            <div class="pet-card">
-                <div class="pet-placeholder pet-dog"><img class="pet-frame" src="Doggy.png" alt=""><img class="pet-photo pet-photo-contain" src="pet-dog-04.webp" alt="Rosie, Dachshund"></div>
+            <div class="pet-card" data-species="dog" data-sex="female">
+                <div class="pet-placeholder pet-dog"><img class="pet-frame" src="../style/pics/Doggy.png" alt=""><img class="pet-photo pet-photo-contain" src="../style/pics/pet-dog-04.webp" alt="Rosie, Dachshund"></div>
                 <h3 class="pet-name">Rosie</h3>
                 <details class="pet-description"><summary>À propos de moi</summary><p><strong>Sexe :</strong> Femelle<br><strong>Âge :</strong> 3 mois<br><strong>Race :</strong> Teckel<br>Petit chien curieux et courageux qui aime suivre les odeurs et rester près de sa famille.</p></details>
             </div>
-            <div class="pet-card">
-                <div class="pet-placeholder pet-bunny"><img class="pet-frame" src="Bunny.png" alt=""><img class="pet-photo pet-photo-contain" src="pet-bunny-04.webp" alt="Duchesse, rabbit"></div>
+            <div class="pet-card" data-species="bunny" data-sex="female">
+                <div class="pet-placeholder pet-bunny"><img class="pet-frame" src="../style/pics/Bunny.png" alt=""><img class="pet-photo pet-photo-contain" src="../style/pics/pet-bunny-04.webp" alt="Duchesse, rabbit"></div>
                 <h3 class="pet-name">Duchesse</h3>
                 <details class="pet-description"><summary>À propos de moi</summary><p><strong>Sexe :</strong> Femelle stérilisée<br><strong>Âge :</strong> 2 ans et 2 mois (née le 01/09/2024)<br><strong>Race :</strong> Lapin nain<br>Duchesse est encore stressée et cherche une famille douce, patiente et calme, avec un compagnon lapin.</p></details>
             </div>
-            <div class="pet-card">
-                <div class="pet-placeholder pet-kitty"><img class="pet-frame" src="Kitty.png" alt=""><img class="pet-photo pet-photo-contain" src="pet-cat-04.webp" alt="Nala, Maine Coon kitten"></div>
+            <div class="pet-card" data-species="cat" data-sex="female">
+                <div class="pet-placeholder pet-kitty"><img class="pet-frame" src="../style/pics/Kitty.png" alt=""><img class="pet-photo pet-photo-contain" src="../style/pics/pet-cat-04.webp" alt="Nala, Maine Coon kitten"></div>
                 <h3 class="pet-name">Nala</h3>
                 <details class="pet-description"><summary>À propos de moi</summary><p><strong>Sexe :</strong> Femelle<br><strong>Âge :</strong> 3 mois<br><strong>Race :</strong> Maine Coon<br>Une chatonne joueuse qui aime découvrir son environnement et jouer avec sa famille.</p></details>
             </div>
-            <div class="pet-card">
-                <div class="pet-placeholder pet-bunny"><img class="pet-frame" src="Bunny.png" alt=""><img class="pet-photo pet-photo-contain" src="pet-bunny-05.webp" alt="Fiona, rabbit"></div>
+            <div class="pet-card" data-species="bunny" data-sex="female">
+                <div class="pet-placeholder pet-bunny"><img class="pet-frame" src="../style/pics/Bunny.png" alt=""><img class="pet-photo pet-photo-contain" src="../style/pics/pet-bunny-05.webp" alt="Fiona, rabbit"></div>
                 <h3 class="pet-name">Fiona</h3>
                 <details class="pet-description"><summary>À propos de moi</summary><p><strong>Sexe :</strong> Femelle stérilisée<br><strong>Âge :</strong> 1 an et 5 mois (née le 14/06/2025)<br><strong>Race :</strong> Lapin de Vienne<br>Fiona reprend confiance et recherche une famille aimante qui lui offrira une vie paisible.</p></details>
             </div>
-            <div class="pet-card">
-                <div class="pet-placeholder pet-dog"><img class="pet-frame" src="Doggy.png" alt=""><img class="pet-photo pet-photo-contain" src="pet-dog-05.webp" alt="Charlie, Golden Retriever puppy"></div>
+            <div class="pet-card" data-species="dog" data-sex="male">
+                <div class="pet-placeholder pet-dog"><img class="pet-frame" src="../style/pics/Doggy.png" alt=""><img class="pet-photo pet-photo-contain" src="../style/pics/pet-dog-05.webp" alt="Charlie, Golden Retriever puppy"></div>
                 <h3 class="pet-name">Charlie</h3>
                 <details class="pet-description"><summary>À propos de moi</summary><p><strong>Sexe :</strong> Mâle<br><strong>Âge :</strong> 3 mois<br><strong>Race :</strong> Golden Retriever<br>Chiot sociable et affectueux qui aime jouer et apprendre auprès de sa famille.</p></details>
             </div>
-            <div class="pet-card">
-                <div class="pet-placeholder pet-kitty"><img class="pet-frame" src="Kitty.png" alt=""><img class="pet-photo pet-photo-contain" src="pet-cat-05.webp" alt="Luna, British Shorthair kitten"></div>
+            <div class="pet-card" data-species="cat" data-sex="female">
+                <div class="pet-placeholder pet-kitty"><img class="pet-frame" src="../style/pics/Kitty.png" alt=""><img class="pet-photo pet-photo-contain" src="../style/pics/pet-cat-05.webp" alt="Luna, British Shorthair kitten"></div>
                 <h3 class="pet-name">Luna</h3>
                 <details class="pet-description"><summary>À propos de moi</summary><p><strong>Sexe :</strong> Femelle<br><strong>Âge :</strong> 3 mois<br><strong>Race :</strong> British Shorthair<br>Chatonne douce qui apprécie les jeux calmes, les câlins et les moments tranquilles.</p></details>
             </div>
-            <div class="pet-card">
-                <div class="pet-placeholder pet-bunny"><img class="pet-frame" src="Bunny.png" alt=""><img class="pet-photo pet-photo-contain" src="pet-bunny-06.webp" alt="Gary, rabbit"></div>
+            <div class="pet-card" data-species="bunny" data-sex="male">
+                <div class="pet-placeholder pet-bunny"><img class="pet-frame" src="../style/pics/Bunny.png" alt=""><img class="pet-photo pet-photo-contain" src="../style/pics/pet-bunny-06.webp" alt="Gary, rabbit"></div>
                 <h3 class="pet-name">Gary</h3>
                 <details class="pet-description"><summary>À propos de moi</summary><p><strong>Sexe :</strong> Mâle castré<br><strong>Âge :</strong> 1 an et 1 mois (né le 14/10/2025)<br><strong>Race :</strong> Lapin nain<br>Curieux, espiègle et dynamique. Il aime explorer, s'amuser et vivre près d'un autre lapin.</p></details>
             </div>
-            <div class="pet-card">
-                <div class="pet-placeholder pet-dog"><img class="pet-frame" src="Doggy.png" alt=""><img class="pet-photo pet-photo-contain" src="pet-dog-06.webp" alt="Rocky, Australian Shepherd"></div>
+            <div class="pet-card" data-species="dog" data-sex="male">
+                <div class="pet-placeholder pet-dog"><img class="pet-frame" src="../style/pics/Doggy.png" alt=""><img class="pet-photo pet-photo-contain" src="../style/pics/pet-dog-06.webp" alt="Rocky, Australian Shepherd"></div>
                 <h3 class="pet-name">Rocky</h3>
                 <details class="pet-description"><summary>À propos de moi</summary><p><strong>Sexe :</strong> Mâle<br><strong>Âge :</strong> 2 mois<br><strong>Race :</strong> Berger australien<br>Chien intelligent et actif qui aime les jeux, l'apprentissage et les activités en extérieur.</p></details>
             </div>
-            <div class="pet-card">
-                <div class="pet-placeholder pet-kitty"><img class="pet-frame" src="Kitty.png" alt=""><img class="pet-photo pet-photo-contain" src="pet-cat-06.webp" alt="Bella, Russian Blue kitten"></div>
+            <div class="pet-card" data-species="cat" data-sex="female">
+                <div class="pet-placeholder pet-kitty"><img class="pet-frame" src="../style/pics/Kitty.png" alt=""><img class="pet-photo pet-photo-contain" src="../style/pics/pet-cat-06.webp" alt="Bella, Russian Blue kitten"></div>
                 <h3 class="pet-name">Bella</h3>
                 <details class="pet-description"><summary>À propos de moi</summary><p><strong>Sexe :</strong> Femelle<br><strong>Âge :</strong> 4 mois<br><strong>Race :</strong> Russian Blue<br>Chatonne réservée mais affectueuse qui aime les jeux tranquilles et la routine familiale.</p></details>
             </div>
         </section>
+        <p class="no-pets-message" role="status" hidden>Aucun animal ne correspond à votre recherche ou à ces filtres.</p>
     </main>
     <nav class="navbar bottom-navbar" aria-label="Footer navigation">
         <p>Merci d'avoir visité notre site. Nous espérons que vous nous aiderez à trouver un foyer pour ces adorables animaux ! 💕❤️💖💕❤️💖💕❤️</p>
     </nav>
+    <script>
+        const filterPanel = document.querySelector(".pet-filters");
+        const petCards = document.querySelectorAll(".pet-card");
+        const searchInput = document.querySelector("#searchbarr");
+        const noPetsMessage = document.querySelector(".no-pets-message");
+
+        function updatePetCards() {
+            const selectedSpecies = filterPanel.querySelector('input[name="species"]:checked').value;
+            const selectedSex = filterPanel.querySelector('input[name="sex"]:checked').value;
+            const searchTerm = searchInput.value.trim().toLocaleLowerCase("fr");
+            let hasVisiblePet = false;
+
+            petCards.forEach((card) => {
+                const matchesSpecies = selectedSpecies === "all" || card.dataset.species === selectedSpecies;
+                const matchesSex = selectedSex === "all" || card.dataset.sex === selectedSex;
+                const petName = card.querySelector(".pet-name").textContent.trim().toLocaleLowerCase("fr");
+                const matchesName = petName.includes(searchTerm);
+                card.hidden = !(matchesSpecies && matchesSex && matchesName);
+                hasVisiblePet = hasVisiblePet || !card.hidden;
+            });
+
+            noPetsMessage.hidden = hasVisiblePet;
+        }
+
+        filterPanel.addEventListener("change", (event) => {
+            if (!(event.target instanceof HTMLInputElement)) return;
+            updatePetCards();
+        });
+        searchInput.addEventListener("input", updatePetCards);
+    </script>
 </body>
 </html>
